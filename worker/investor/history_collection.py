@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 from worker.market.providers import longport
 from worker.orchestration.db import assert_writable, content_hash, instant, transaction
-from .data_evidence import USES, _assert, _object, _owner, collect_prices, resolve_capture, resolve_review
+from .data_evidence import USES, _assert, _fact_validation_scope, _object, _owner, collect_prices, resolve_capture, resolve_review
 from .runtime import _milliseconds
 
 
@@ -53,7 +53,7 @@ def plan_history(db, workspace, actor, rights_id, listing_id, calendar_id, start
     """No credentials, provider call, mutation or automatic latest-price selection."""
     _assert(type(allow_synthetic) is bool)
     checked = _milliseconds(now)
-    with transaction(db, immediate=False):
+    with transaction(db, immediate=False), _fact_validation_scope(reuse=True):
         _owner(db, workspace, actor)
         design, expiry = _design(db, workspace, rights_id, listing_id, calendar_id, start, end, checked)
         rows = db.execute("""SELECT c.* FROM investor_price_captures c JOIN investor_price_payloads p ON p.capture_id=c.id
