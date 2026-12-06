@@ -36,7 +36,10 @@ test("E-23: scrypt verifies exact password, rejects malformed hashes and oversiz
   assert.equal(await verifyPassword(`${syntheticPassword}!`, passwordHash), false);
   assert.equal(await verifyPassword(syntheticPassword, "bad"), false);
   assert.equal(await verifyPassword("x".repeat(1025), passwordHash), false);
-  await assert.rejects(hashPassword("too-short"), /PASSWORD_LENGTH/);
+  const shortHash = await hashPassword("short-pass");
+  assert.equal(await verifyPassword("short-pass", shortHash), true);
+  await assert.rejects(hashPassword(""), /PASSWORD_LENGTH/);
+  await assert.rejects(hashPassword("bad\npass"), /PASSWORD_LENGTH/);
 });
 
 test("E-23: strict Origin rejects missing, cross-site and spoofed proxy headers", () => {

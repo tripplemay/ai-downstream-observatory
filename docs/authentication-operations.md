@@ -8,7 +8,7 @@
 
 | 变量 | 要求 |
 | --- | --- |
-| `WORKBENCH_PASSWORD_HASH` | `npm --prefix web run auth:hash-password` 交互生成的 scrypt 摘要；密码至少 16 字符，不把原密码写入命令参数或仓库 |
+| `WORKBENCH_PASSWORD_HASH` | `npm --prefix web run auth:hash-password` 交互生成的 scrypt 摘要；密码须非空且不超过 1024 UTF-8 字节（不含换行或空字符），不把原密码写入命令参数或仓库 |
 | `WORKBENCH_SESSION_SECRET` | 独立生成、至少 32 字符的高熵秘密，通过部署秘密注入 |
 | `WORKBENCH_ORIGIN` | 唯一外部访问 origin，例如 `https://portfolio.example.test`，不带路径；生产拒绝 HTTP |
 | `WORKBENCH_DATA_DIR` | 持久数据目录绝对路径；认证状态写入其中的 `auth.sqlite` |
