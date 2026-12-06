@@ -53,7 +53,7 @@ function derive(password: string, salt: Buffer): Promise<Buffer> {
 }
 
 export async function hashPassword(password: string): Promise<string> {
-  if (password.length < 16 || Buffer.byteLength(password) > 1024) throw new AuthError("PASSWORD_LENGTH", 400);
+  if (!password || Buffer.byteLength(password) > 1024 || /[\r\n\0]/.test(password)) throw new AuthError("PASSWORD_LENGTH", 400);
   const salt = randomBytes(16);
   const digest = await derive(password, salt);
   return `scrypt$32768$8$1$${salt.toString("base64url")}$${digest.toString("base64url")}`;

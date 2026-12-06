@@ -308,11 +308,12 @@ test('secret setup creates private unique credentials without storing password o
 
 test('initial password UTF-8 limit matches login and rejects oversized input before creating secrets', (t) => {
   const directory = fixture(t), options = { directory: join(directory, 'secrets'), deploymentRoot: directory, origin: 'https://fixture.invalid', requireRoot: false };
-  for (const password of ['x'.repeat(1025), '\u5bc6'.repeat(342)]) {
-    assert.ok(Buffer.byteLength(password) > 1024);
+  for (const password of ['', 'bad\npass', 'x'.repeat(1025), '\u5bc6'.repeat(342)]) {
+    if (password.length > 10) assert.ok(Buffer.byteLength(password) > 1024);
     assert.throws(() => initializeSecrets({ ...options, password }), /PASSWORD_LENGTH_OR_FORMAT_INVALID/);
     assert.equal(existsSync(options.directory), false);
   }
+  initializeSecrets({ ...options, directory: join(directory, 'short-secrets'), password: 'short-pass' });
   const password = '\u5bc6'.repeat(341) + 'x';
   assert.equal(Buffer.byteLength(password), 1024);
   initializeSecrets({ ...options, password });

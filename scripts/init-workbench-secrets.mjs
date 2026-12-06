@@ -9,7 +9,7 @@ export function initializeSecrets({ directory, deploymentRoot, origin, password,
   if (!safePath(directory) || !safePath(deploymentRoot)) throw new Error('CONTROLLED_ABSOLUTE_PATH_REQUIRED');
   const url = new URL(origin);
   if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error('HTTPS_ORIGIN_REQUIRED');
-  if (typeof password !== 'string' || password.length < 16 || Buffer.byteLength(password, 'utf8') > 1024 || /[\r\n\0]/.test(password)) throw new Error('PASSWORD_LENGTH_OR_FORMAT_INVALID');
+  if (typeof password !== 'string' || password.length < 1 || Buffer.byteLength(password, 'utf8') > 1024 || /[\r\n\0]/.test(password)) throw new Error('PASSWORD_LENGTH_OR_FORMAT_INVALID');
   if (existsSync(directory)) throw new Error('SECRET_DIRECTORY_ALREADY_EXISTS');
   mkdirSync(directory, { mode: 0o700 });
   try {

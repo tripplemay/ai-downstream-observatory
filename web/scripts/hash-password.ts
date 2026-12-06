@@ -13,7 +13,7 @@ async function readPassword(): Promise<string> {
     }
     return Buffer.concat(chunks).toString("utf8").replace(/\r?\n$/, "");
   }
-  process.stderr.write("Password (at least 16 characters, input hidden): ");
+  process.stderr.write("Password (input hidden): ");
   process.stdin.setRawMode(true);
   process.stdin.resume();
   try {
